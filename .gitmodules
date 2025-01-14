@@ -1,0 +1,6 @@
+[submodule "worksheet2/simpletest_test"]
+	path = worksheet2/simpletest_test
+	url = https://github.com/kudaba/simpletest_test
+[submodule "worksheet2/task2/simpletest"]
+	path = worksheet2/task2/simpletest
+	url = https://github.com/kudaba/simpletest.git
