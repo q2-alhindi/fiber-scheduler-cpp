@@ -34,7 +34,7 @@ g++ fiber_scheduler.cpp context.s -o run
 ```
 3. To run Task 2 follow these steps:
 
-For **main.cpp** tests
+For **main.cpp** test
 ```bash
 cd ~/ASP-final/task2
 g++ main.cpp context.s -o run
@@ -48,7 +48,7 @@ g++ ExtraTesting.cpp context.s simpletest/simpletest.cpp -o test
 ```
 4. To run Task 3 follow these steps:
 
-For **main.cpp** tests
+For **main.cpp** test
 ```bash
 cd ~/ASP-final/task3
 g++ main.cpp context.s -o run
@@ -117,7 +117,7 @@ extern "C" void swap_context(Context *out, Context *in);
 **context.s**: Implements the declared functions in assembly to interact directly with the CPU registers and stack.
 
 ## Task 1: Fiber Context Management
-Task 1 focuses on implementing the foundation of a cooperative multitasking system by managing fiber execution contexts. It involves using a low-level context library to save and restore the execution state (instruction pointer, stack pointer, and registers) for fibers. The task includes creating independent stacks for fibers while adhering to the System V ABI requirements. Through this task, basic fiber execution is achieved by transferring control between fibers (foo and goo).
+Task 1 focuses on implementing the foundation of a cooperative multitasking system by managing fiber execution contexts. It involves using a low-level context library to save and restore the execution state (instruction pointer, stack pointer, and registers) for fibers. The task includes creating independent stacks for fibers while adhering to the System V ABI requirements. Through this task, basic fiber execution is achieved by transferring control between 2 fibers (foo and goo).
 
 ### Elements 
 - Creating fibers
@@ -126,7 +126,7 @@ Task 1 focuses on implementing the foundation of a cooperative multitasking syst
 - Switching between fibers
 
 ### Implementation Details
-The implementation of this task was done in the **fiber_scheduler.cpp**.
+**fiber_scheduler.cpp** implementation:
 
 **Part 1**:
 
@@ -166,11 +166,11 @@ This second if block also goes through as `x` is initialised to 0. `x` is increm
 
 To allow the fibers foo and goo to run independently, we need to allocate and configure separate stacks for each fiber.
 
-```c++
+```c++ 
 char stack1[StackSize];
 char stack2[StackSize];
 ```
-Fibers foo and goo are allocated `StackSize` which is equal to 4096 bytes. This ensures that each fiber operates independently without interfering with the main program or other fibers.
+Fibers foo and goo are allocated `StackSize` which is set to 4096 bytes. This ensures that each fiber operates independently without interfering with the main program or other fibers.
 
 ```c++
 char* sp1 = stack1 + StackSize;
